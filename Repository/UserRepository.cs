@@ -8,6 +8,7 @@ namespace Repository
     
     public class UserRepository : IRepository
     {
+        //The assignment asks for no trace of the old data file in the code: the data is in the database now, so remove this path
         static string filePath = "User.txt";
         ITamarStore dbStore;
         public UserRepository (ITamarStore dbStores)//קונסטרקטור
@@ -27,6 +28,7 @@ namespace Repository
         {
             dbStore.Users.AddAsync(user);//מכין את הנתונים
 
+            //The compiler can't find SaveChangeAsync: which method saves the DbContext's changes?
             await dbStore.SaveChangeAsync() ;//הולך לדטה בייס
             return user;
         }
@@ -35,6 +37,7 @@ namespace Repository
             return await dbStore.Users.Where(user => user.Email == logUsers.logemail && user.Password == logUsers.logpassword).FirstOrDefaultAsync();
         }
 
+        //The assignment asks all functions to use async/await: return Task and await the database call
         public void Put(int id, Users userToUpdate)
         {
             userToUpdate.Id = id;

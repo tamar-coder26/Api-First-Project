@@ -20,11 +20,13 @@ namespace MyProject.Controllers
         }
         // GET: api/<UsersController>
         [HttpGet]
+        //The assignment asks all functions to use async/await: return Task<IEnumerable<string>> and await the call
         public IEnumerable<string> Get()
         {
             return new string[] { "China", "Japan", "Israel" };
         }
 
+        //The assignment asks for no trace of the old data file in the code: the data is in the database now, so remove this path
         static string filePath = "User.txt";
         // GET api/<UsersController>/5
         [HttpGet("{id}")]
@@ -46,6 +48,7 @@ namespace MyProject.Controllers
         //    return Ok(user);
         //}
         [HttpPost]
+        //The assignment asks all functions to use async/await: mark this method async and await the call
         public Task<ActionResult<Users>> Post([FromBody] Users user)
         {
               
@@ -58,6 +61,7 @@ namespace MyProject.Controllers
         }
         // PUT api/<UsersController>/5
         [HttpPut("{id}")]
+        //The assignment asks all functions to use async/await: return Task and await the call
         public void Put(int id, [FromBody] Users putuser)
         {
              userservice.Update(id, putuser);

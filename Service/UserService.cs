@@ -30,6 +30,7 @@ namespace Service
         {
             return await r.Post(user);
         }
+        //The assignment asks all functions to use async/await: return Task and never async void
         public async void Put(int id, Users userToUpdae)
         {
             r.Put(id, userToUpdae);

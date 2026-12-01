@@ -6,10 +6,12 @@ namespace MyProject.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class Passwords : ControllerBase
+    //fix: Renamed the class to PasswordsController: controller class names end with Controller (the route stays api/Passwords)
+    public class PasswordsController : ControllerBase
     {
         // GET: api/<Passwordr>
         [HttpGet]
+        //The assignment asks all functions to use async/await: return Task<IEnumerable<string>> and await the call
         public IEnumerable<string> Get()
         {
             return new string[] { "value1", "value2" };
