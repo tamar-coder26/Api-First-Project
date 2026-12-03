@@ -6,7 +6,8 @@ namespace MyProject.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class Passwords : ControllerBase
+    //fix: Renamed the class to PasswordsController (the route stays the same); the file should be renamed to PasswordsController.cs too
+    public class PasswordsController : ControllerBase
     {
         // GET: api/<Passwordr>
         [HttpGet]

@@ -25,6 +25,7 @@ namespace MyProject.Controllers
             return new string[] { "China", "Japan", "Israel" };
         }
 
+        //The assignment asks for no trace of the old data file in the code: the repository reads and writes through the DbContext
         static string filePath = "User.txt";
         // GET api/<UsersController>/5
         [HttpGet("{id}")]
@@ -58,6 +59,8 @@ namespace MyProject.Controllers
         }
         // PUT api/<UsersController>/5
         [HttpPut("{id}")]
+        //The assignment asks PUT to return Ok(): change void to IActionResult and return Ok() at the end
+        //The assignment asks all functions to use async/await: return Task<IActionResult> and await the service call
         public void Put(int id, [FromBody] Users putuser)
         {
              userservice.Update(id, putuser);

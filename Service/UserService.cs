@@ -22,6 +22,7 @@ namespace Service
         {
             return await r.GetById();
         }
+        //The assignment asks to write a log message with ILogger when a user logs in: receive ILogger<UserService> in the constructor and call it here
         public async Task<Users> Login(LogUsers loguser)
         {
             return await r.Login(loguser);
@@ -30,6 +31,7 @@ namespace Service
         {
             return await r.Post(user);
         }
+        //The assignment asks all functions to use async/await: this is async void, return Task instead and await the repository call
         public async void Put(int id, Users userToUpdae)
         {
             r.Put(id, userToUpdae);

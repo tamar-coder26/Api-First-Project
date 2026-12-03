@@ -6,8 +6,10 @@ using System.Text.Json;
 namespace Repository
 {
     
+    //The assignment asks for a product search with LINQ: filter by description, minimum and maximum price and category ids, page with Skip and Take, and return the total count with CountAsync
     public class UserRepository : IRepository
     {
+        //The assignment asks for no trace of the old data file in the code: the repository reads and writes through the DbContext
         static string filePath = "User.txt";
         ITamarStore dbStore;
         public UserRepository (ITamarStore dbStores)//קונסטרקטור

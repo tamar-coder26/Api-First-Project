@@ -9,6 +9,7 @@ builder.Services.AddControllers();
 
 builder.Services.AddTransient<Iservice,UserService>();
 builder.Services.AddTransient<IRepository, UserRepository>();
+//Who registers the DbContext? The assignment asks to register it with AddDbContext in Program.cs and receive it in the repository constructor
 builder.Services.AddTransient<ITamarStore,TamarStoreContext>();
 
 //builder.Services.AddOpenApi();
