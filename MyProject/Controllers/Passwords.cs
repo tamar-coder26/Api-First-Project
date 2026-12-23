@@ -3,6 +3,7 @@ using Zxcvbn;
 using Service;
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
+//The file should be named after the type it declares: rename Passwords.cs to PasswordsController.cs
 namespace MyProject.Controllers
 {
     [Route("api/[controller]")]

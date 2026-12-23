@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+//This using isn't used in this file: you can remove it
 using System.Runtime.Intrinsics.Arm;
 using System.Text.Json;
 using Service;
@@ -38,6 +39,7 @@ namespace MyProject.Controllers
         //    return new string[] { "China", "Japan", "Israel" };
         //}
 
+        //The assignment asks for no trace of the old data file in the code: the data is saved through the DbContext
         //static string filePath = "User.txt";
         // GET api/<UsersController>/5
         [HttpGet("{id}")]
@@ -66,6 +68,7 @@ namespace MyProject.Controllers
         [HttpPost]
         public async Task<ActionResult<UserResponseDTO>> Post([FromBody] UserRequestDTO userDTO)
         {
+           //In C#, local variables are written in camelCase: passwordStrength
            int PasswordStrength = passwordService.Post(userDTO.Password);
             if (PasswordStrength < int.Parse(configuration["passwordStrength"]))
             {
@@ -76,9 +79,11 @@ namespace MyProject.Controllers
             if (user == null)
                 return NotFound();
             UserRequestDTO userRequestDTO = mapper.Map<Users, UserRequestDTO>(user);
+            //This returns a UserRequestDTO, which carries the Password, to the client: which DTO should the action send back?
             return Ok(userRequestDTO);
         }
         [HttpPost ("Login")]
+        //The assignment asks controller actions to use DTOs (for example LoginRequestDTO), not the type LogUsers
         public async Task<ActionResult<UserResponseDTO>> PostLog([FromBody] LogUsers loginUser)
         {
             Users user = await userservice.Login(loginUser);
@@ -90,6 +95,7 @@ namespace MyProject.Controllers
         }
         // PUT api/<UsersController>/5
         [HttpPut("{id}")]
+        //The assignment asks controller actions to use DTOs (for example UserRequestDTO), not the entity Users
         public async Task<IActionResult>  Put(int id, [FromBody] Users putuser)
         {
             try

@@ -41,6 +41,7 @@ namespace MyProject.Controllers
 
         // POST api/<ValuesController>
         [HttpPost]
+        //The assignment asks controller actions to use DTOs (for example OrderResponseDTO), not the entity Order
         public async Task<ActionResult<Order>> Post([FromBody] OrderRequestDTO orderRequestDTO)
         {
            Order order = await orderService.SaveOrder(mapper.Map<OrderRequestDTO, Order>(orderRequestDTO));

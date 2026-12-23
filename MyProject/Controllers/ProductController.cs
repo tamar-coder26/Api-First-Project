@@ -20,6 +20,7 @@ namespace MyProject.Controllers
         }
         // GET: api/<ProductController>
         [HttpGet]
+        //The assignment asks controller actions to use DTOs (for example ProductResponseDTO), not the entity Product
         public async Task<IEnumerable<Product>> Get()
         {
             return await productService.GetAllProducts();
@@ -50,6 +51,7 @@ namespace MyProject.Controllers
         //{
         //}
         [HttpGet("{id}")]
+        //In C#, methods are written in PascalCase: GetProducts
         public async Task<ActionResult<IEnumerable<ProductResponseDTO>>> getProducts(int position, int skip, string? desc,
         int? maxPrice, int? minPrice, int?[] categoryIds)
         {
